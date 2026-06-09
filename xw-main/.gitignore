@@ -1,0 +1,13 @@
+# 忽略虚拟环境 (Git 报错的元凶)
+venv/
+.venv/
+中心云平台/ec1026/venv/
+
+# 忽略临时数据和上传结果
+中心云平台/ec1026/uploads/
+中心云平台/ec1026/__pycache__/
+
+# 忽略打包后的资源
+satelite-cloud-platform-master/node_modules/
+dist/
+.DS_Store

@@ -1,0 +1,20 @@
+groups:
+- name: Host
+  rules:
+  - alert: HighCPUUsage
+    expr: NodeCpuUsageGauge{Label="percent"} > 0.01
+    for: 5m
+    labels:
+      severity: high
+    annotations:
+      summary: "High CPU Usage Detected on {{$labels.NodeName}}"
+      description: "{{$labels.NodeName}}: CPU usage is {{$value}}, above 1%"
+
+  - alert: HighMemoryUsage
+    expr: NodeMemoryUsageGauge{Label="percent"} > 0.50
+    for: 5m
+    labels:
+      severity: high
+    annotations:
+      summary: "High Memory Usage Detected on {{$labels.NodeName}}"
+      description: "{{$labels.NodeName}}: Memory usage is {{$value}}, above 50%"

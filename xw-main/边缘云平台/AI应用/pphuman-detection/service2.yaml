@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alpine2
+  labels:
+    app: alpine2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alpine2
+  template:
+    metadata:
+      labels:
+        app: alpine2
+    spec:
+     nodeName: node3
+     containers:
+        - name: alpine2
+          image: alpine:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alpine2
+spec:
+  type: NodePort
+  selector:
+    app: alpine2
+  ports:
+    - name: http-1
+      port: 12347
+      protocol: TCP
+      targetPort: 80

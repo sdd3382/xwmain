@@ -1,0 +1,100 @@
+<app-pageheader></app-pageheader>
+
+<div class="p-d-flex p-flex-column p-m-3">
+    <p-toolbar class="p-mb-3">
+        <ng-template pTemplate="left">
+            <div class="p-d-flex p-ai-center">
+                <span style="font-size: 1.2rem">PPHuman行人检测</span>
+            </div>
+        </ng-template>
+
+        <ng-template pTemplate="right">
+        </ng-template>
+    </p-toolbar>
+
+    <div class="p-d-flex p-ai-center p-my-3">
+        <div class="p-mr-3">
+            来源：
+        </div>
+        <p-dropdown [options]="sources" [(ngModel)]="selectedSource" (onChange)="onSourceChange()"></p-dropdown>
+    </div>
+
+    <p-card *ngIf="selectedSource === 'picture'">
+        <div class="p-d-flex p-flex-column">
+            <div style="display: none">
+                <input #img_select type="file" ng2FileSelect [uploader]="fileSelector.fileUploader" accept="image/*"/>
+            </div>
+            <div *ngIf="!outputImgUrl" ng2FileDrop [uploader]="fileSelector.fileUploader">
+                <div class="p-card p-d-flex p-jc-center p-ai-center"
+                     style="width: 300px; height: 300px; font-size: 1.5rem"
+                     (click)="img_select.click()">
+                    <i class="fa fa-spinner fa-spin"></i>
+                    选择图片
+                    <i class="fa fa-spinner fa-spin"></i>
+                </div>
+            </div>
+            <div *ngIf="!!outputImgUrl" ng2FileDrop [uploader]="fileSelector.fileUploader" style="position: relative">
+                <img style="max-width: 100%" src="{{outputImgUrl}}" (click)="img_select.click()">
+                <div *ngIf="sending" style="position: absolute; top: 1rem; left:1rem">
+                    <p-progressSpinner></p-progressSpinner>
+                </div>
+            </div>
+            <div class="p-error" *ngIf="!!error">
+                {{error}}
+            </div>
+        </div>
+    </p-card>
+
+    <p-card *ngIf="selectedSource === 'localVideo'">
+        <div class="p-d-flex p-flex-column">
+            <div>
+                <input type="file" ng2FileSelect [uploader]="fileSelector.fileUploader" accept="video/*" />
+            </div>
+            <div class="p-d-flex p-flex-wrap p-mt-3">
+                <div>
+                    <video autoplay loop src="{{localVideoUrl}}" style="display: none">
+                    </video>
+                    <canvas style="display: none">
+                    </canvas>
+                </div>
+                <div class="p-ml-5">
+                    <img style="max-width: 100%" src="{{outputImgUrl}}" alt="{{error}}">
+                </div>
+            </div>
+            <div class="p-error" *ngIf="!!error">
+                {{error}}
+            </div>
+        </div>
+    </p-card>
+
+    <p-card *ngIf="selectedSource === 'streaming'">
+        <div class="p-d-flex p-flex-column">
+            <div class="p-d-flex p-flex-row p-ai-center">
+                <div class="p-mr-3">流媒体URL：</div>
+                <p-button icon="fa fa-play" *ngIf="streamingUrl && !playingStreaming"
+                          (onClick)="playingStreaming=true; playStreaming()">
+                </p-button>
+                <p-button icon="fa fa-stop" styleClass="p-button-danger" *ngIf="playingStreaming"
+                          (onClick)="playingStreaming=false">
+                </p-button>
+            </div>
+            <div class="p-fluid p-mt-3">
+                <div class="p-field">
+                    <span class="p-input-icon-right">
+                        <i class="pi pi-times" *ngIf="streamingUrl" (click)="streamingUrl = ''"></i>
+                        <input required type="text" pInputText
+                               placeholder="通常以 'rtsp://' | 'rtmp://' | 'http://' | 'file://' 等协议名打头"
+                               [(ngModel)]="streamingUrl" [disabled]="playingStreaming">
+                    </span>
+                </div>
+            </div>
+            <div class="p-ml-5">
+                <img style="max-width: 100%" src="{{outputImgUrl}}" >
+            </div>
+        </div>
+
+        <div class="p-error" *ngIf="!!error">
+            {{error}}
+        </div>
+    </p-card>
+</div>

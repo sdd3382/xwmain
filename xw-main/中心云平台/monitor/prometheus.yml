@@ -1,0 +1,31 @@
+global:
+  scrape_interval:     120s
+  evaluation_interval: 120s
+rule_files:
+  - /etc/prometheus/host.yml
+
+scrape_configs:
+
+  - job_name: metrics_server
+    static_configs:
+      - targets: ['10.112.130.111:30091']
+        labels:
+          instance: metrics_server
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: prometheus
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['10.112.130.111:30090','10.112.245.207:30090','10.112.143.184:30090']
+        labels:
+          instance: cAdvisor
+  - job_name: "kube-state-metrics"
+    static_configs:
+    - targets: ["10.112.130.111:30080"]
+
+  - job_name: prometheus_cpu_mem
+    static_configs:
+      - targets: ['10.112.130.111:8887']
+
